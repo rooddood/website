@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import './VideoReel.css';
 import syncedYoutubeVideos from '../data/youtubeFeed.json';
 
@@ -95,11 +95,23 @@ const CURATED_REEL_VIDEOS = [
 const REEL_TAGS = ["Featured", "All Videos", "Don't Tell Comedy", "Stand Up Sets", "Shorts"];
 
 const VideoReel = () => {
-  // Land on Featured tab by default
-  const [selectedTag, setSelectedTag] = useState("Featured");
+  const [searchParams] = useSearchParams();
+  const tabParam = searchParams.get('tab');
+
+  // Land on requested tab from query string, or Featured by default
+  const [selectedTag, setSelectedTag] = useState(
+    tabParam && REEL_TAGS.includes(tabParam) ? tabParam : "Featured"
+  );
   const [featuredIndex, setFeaturedIndex] = useState(0);
   const [isAutoCycling, setIsAutoCycling] = useState(true);
   const [fullScreenVideo, setFullScreenVideo] = useState(null);
+
+  useEffect(() => {
+    const nextTab = searchParams.get('tab');
+    if (nextTab && REEL_TAGS.includes(nextTab)) {
+      setSelectedTag(nextTab);
+    }
+  }, [searchParams]);
 
   // Merge any newly synced YouTube videos that aren't already explicitly in CURATED_REEL_VIDEOS
   const allVideos = useMemo(() => {
@@ -267,7 +279,7 @@ const VideoReel = () => {
               Instagram ↗
             </a>
             <Link to="/production" className="yt-header-link yt-header-link--rates">
-              Services & Rates →
+              Production Services →
             </Link>
           </div>
         </div>

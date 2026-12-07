@@ -63,7 +63,9 @@ const Home = () => {
 
       <header className="home__header">
         <h1>Hi, I'm Kyle Rood</h1>
-        <p className="home__tagline">Writer, Producer, Developer.</p>
+        <p className="home__tagline">
+          Writer &middot; Director &middot; Editor &middot; Photographer &middot; Live Producer &middot; Developer
+        </p>
         <Link to="/reel" className="home__reel-btn">
           Watch Video Reel &#9654;
         </Link>

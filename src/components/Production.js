@@ -1,83 +1,99 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import './Production.css';
 
-const servicesData = [
+const CAPABILITIES = [
   {
-    id: "clip-editing",
-    badge: "Social",
-    title: "Clip Editing",
-    price: "$50",
-    unit: "/ clip",
-    summary: "Quick vertical and horizontal cuts bringing home video flair to your standup.",
-    features: [
-      "Custom captions, fonts, and graphics tailored to your style",
-      "Dialogue isolation, crowd laugh balance, and social formatting",
-      "Send your footage and pick your jokes, or let me find the best hooks",
-      "Finished videos and assets delivered via Drive in under a week, usually days"
-    ]
+    id: 'writing-directing',
+    title: 'Writing & Directing',
+    summary:
+      'Original comedic shorts and trailers from script to screen, including APOCASNIFF on @sniffyscloset.',
+    tags: [
+      'Screenwriting',
+      'Creative Direction',
+      'Storyboarding',
+      'Film Photography',
+      'Sound Design',
+    ],
+    reelLink: {
+      to: '/reel?tab=Shorts',
+      label: 'Watch Shorts on Reel',
+    },
   },
   {
-    id: "live-filming",
-    badge: "Filming",
-    title: "Live Filming",
-    price: "$100",
-    unit: "prep + $50 / hr",
-    summary: "On-location stage capture with dynamic handheld camera work and dedicated sound.",
-    features: [
-      "Single-camera 4K handheld filming with live stage energy",
-      "Direct soundboard line tap and room crowd mic",
-      "Book your show date and lock in the prep deposit",
-      "Full raw video and audio delivered via Drive, with clip editing available"
-    ]
+    id: 'editing-post',
+    title: 'Editing & Post-Production',
+    summary:
+      'Reels, promos, and full sets for comedians including @woowoo_thecomedian and @domgrayer.',
+    tags: [
+      'Premiere Pro',
+      'Mixed Media',
+      'Home Video / Vintage Feel',
+      'Custom Captions',
+      'Color Grading',
+      'Dialogue & Laugh Mix',
+    ],
+    reelLink: {
+      to: '/reel?tab=Stand%20Up%20Sets',
+      label: 'Watch Standup Clips',
+    },
   },
   {
-    id: "hourly-editing",
-    badge: "Editing",
-    title: "Hourly Editing",
-    price: "$50",
-    unit: "/ hour",
-    summary: "Flexible post-production for tape you already have or ongoing projects.",
-    features: [
-      "Standup sets, video podcasts, sketches, and vlog editing",
-      "Color grading for stage lighting and complete audio leveling",
-      "Upload your raw footage with your guidance or creative notes",
-      "Polished master exports delivered directly to your digital drive"
-    ]
-  }
+    id: 'filming-capture',
+    title: 'Directing & Shooting Live Comedy',
+    summary:
+      "Directing, shooting, producing, and editing live shows and promos for Don't Tell Comedy DC.",
+    tags: [
+      '4K Handheld',
+      'Camcorders',
+      'Multiple Camera Formats',
+      'Multi-Angle Capture',
+      'Soundboard Taps',
+      'Crowd Mics',
+    ],
+    reelLink: {
+      to: "/reel?tab=Don't%20Tell%20Comedy",
+      label: 'Watch Live Shows',
+    },
+  },
+  {
+    id: 'live-production',
+    title: 'Live Production & Sound Board',
+    summary:
+      "Running shows, sound, and lighting for touring and local comedians at The DC Improv and Don't Tell Comedy.",
+    tags: [
+      'Sound Boards',
+      'Lighting Boards',
+      'Wireless Mics',
+      'Sound Checks',
+      'Show Running',
+      'FOH Operations',
+    ],
+  },
 ];
 
+const EMAIL_ADDRESS = 'kylerood16@gmail.com';
+const VENMO_URL = 'https://venmo.com/Kyle-Rood-2';
+
 const Production = () => {
-  const [copiedEmail, setCopiedEmail] = useState(false);
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText("kylerood16@gmail.com");
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
-  };
-
   return (
-    <div className="compact-prod-page">
-      {/* Centered Header */}
-      <header className="compact-prod-header">
-        <div className="compact-prod-title-centered">
+    <main className="prod-page">
+      <div className="prod-inner">
+        {/* Header */}
+        <header className="prod-header">
           <h1>Production Services</h1>
-          <div className="prod-skills-container">
-            <span className="prod-skill-bubble">Filming</span>
-            <span className="prod-skill-bubble">Editing</span>
-            <span className="prod-skill-bubble">Audio Recording</span>
-            <span className="prod-skill-bubble">Color Grading</span>
-            <span className="prod-skill-bubble">Mixing</span>
-          </div>
-          <div className="compact-header-links">
-            <Link to="/reel" className="compact-reel-btn">
-              Watch Reel
+          <p className="prod-roles">
+            Writer &middot; Director &middot; Editor &middot; Photographer &middot; Live Producer
+          </p>
+          <div className="prod-header-links">
+            <Link to="/reel" className="prod-pill prod-pill--primary">
+              Watch Video Reel
             </Link>
             <a
               href="https://www.youtube.com/@sniffyscloset"
               target="_blank"
               rel="noopener noreferrer"
-              className="compact-channel-btn"
+              className="prod-pill"
             >
               YouTube @sniffyscloset
             </a>
@@ -85,74 +101,89 @@ const Production = () => {
               href="https://www.instagram.com/sniffyscloset"
               target="_blank"
               rel="noopener noreferrer"
-              className="compact-channel-btn"
+              className="prod-pill"
             >
               Instagram @sniffyscloset
             </a>
+          </div>
+        </header>
+
+        {/* 2x2 Capabilities Grid */}
+        <section className="prod-grid-section" aria-label="Production capabilities">
+          <div className="prod-grid">
+            {CAPABILITIES.map((item) => (
+              <article key={item.id} className="prod-card">
+                <h2 className="prod-card-title">{item.title}</h2>
+                <p className="prod-card-summary">{item.summary}</p>
+                <ul className="prod-card-tags" aria-label={`${item.title} skills`}>
+                  {item.tags.map((tag) => (
+                    <li key={tag} className="prod-skill-tag">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+                {item.reelLink && (
+                  <footer className="prod-card-footer">
+                    <Link to={item.reelLink.to} className="prod-card-link">
+                      {item.reelLink.label} &rarr;
+                    </Link>
+                  </footer>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Reach Out CTA Bar */}
+        <section className="prod-contact-box" aria-labelledby="prod-contact-heading">
+          <div className="prod-contact-copy">
+            <h2 id="prod-contact-heading" className="prod-contact-title">
+              Reach out about a project
+            </h2>
+            <p className="prod-contact-desc">
+              Live shows, standup sets, social clips, promos, or original shorts. Send an email with what you're working on.
+            </p>
+          </div>
+
+          <div className="prod-contact-actions">
             <a
-              href={`${process.env.PUBLIC_URL}/Kyle_Rood_Resume_Whole_2026.pdf`}
+              href={`mailto:${EMAIL_ADDRESS}?subject=Production%20Inquiry%20-%20Kyle%20Rood`}
+              className="prod-cta-btn prod-cta-btn--email"
+            >
+              <svg
+                className="prod-cta-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>{EMAIL_ADDRESS}</span>
+            </a>
+
+            <a
+              href={VENMO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="compact-channel-btn"
+              className="prod-cta-btn prod-cta-btn--venmo"
             >
-              Resume
+              <img
+                src={`${process.env.PUBLIC_URL}/images/venmo-logo.png`}
+                alt=""
+                aria-hidden="true"
+                className="prod-venmo-icon"
+              />
+              <span>Venmo @Kyle-Rood-2</span>
             </a>
           </div>
-        </div>
-      </header>
-
-      {/* 3 Specific Pricing Cards in One Row */}
-      <section className="pricing-section">
-        <div className="compact-rates-row">
-          {servicesData.map((service) => (
-            <div key={service.id} className="compact-service-card">
-              <div className="service-card-top">
-                <span className="service-badge">{service.badge}</span>
-                <h2 className="service-title">{service.title}</h2>
-                <div className="service-price-box">
-                  <span className="service-price-amount">{service.price}</span>
-                  {service.unit && <span className="service-price-unit">{service.unit}</span>}
-                </div>
-                <p className="service-summary">{service.summary}</p>
-              </div>
-
-              <ul className="service-features-list">
-                {service.features.map((feat, idx) => (
-                  <li key={idx}>{feat}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Longform, Specials & Contact Box Sitting Below */}
-      <section className="compact-longform-box">
-        <div className="longform-box-content">
-          <div className="longform-tags-row">
-            <span className="longform-tag-item">Live Shows</span>
-            <span className="longform-tag-item">Standup Specials</span>
-            <span className="longform-tag-item">Documentary</span>
-            <span className="longform-tag-item">Podcasts</span>
-            <span className="longform-tag-item">Vlogs</span>
-            <span className="longform-tag-item">Shorts</span>
-          </div>
-          <h2 className="longform-title">Larger project in mind?</h2>
-          <p className="longform-desc">
-            I collaborate from the initial shoot through color, sound, and finish with flexible milestone rates tailored to your scope.
-          </p>
-        </div>
-        <div className="longform-contact-actions">
-          <a
-            href="mailto:kylerood16@gmail.com?subject=Production%20Inquiry%20-%20Kyle%20Rood"
-            className="contact-btn contact-btn--primary contact-btn--large"
-            onClick={handleCopyEmail}
-          >
-            {copiedEmail ? "Copied kylerood16@gmail.com!" : "Email kylerood16@gmail.com"}
-          </a>
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </main>
   );
 };
 
